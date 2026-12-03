@@ -14,3 +14,11 @@ jobs:
     steps:
       - name: Ping the WorkForge backend
         run: curl --fail --silent --show-error --max-time 90 https://workforge-sg.onrender.com/health
+
+  ping-traceforge:
+    name: Ping the TraceForge backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check TraceForge liveness
+        run: curl --fail --silent --show-error --max-time 90 https://traceforge-api-in7e.onrender.com/health/live
