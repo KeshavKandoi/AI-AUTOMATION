@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Bell, BriefcaseBusiness, CalendarDays, Check, GitBranch, GitCommitHorizontal, GitPullRequest, ListTodo, Mail, MessageCircle, ShieldCheck, Workflow } from 'lucide-react'
+import { ArrowRight, Bell, CalendarDays, Check, GitBranch, GitCommitHorizontal, GitPullRequest, ListTodo, Mail, MessageCircle, ShieldCheck, Workflow } from 'lucide-react'
 import MarketingHeader from '@/components/layout/MarketingHeader'
 import MarketingFooter from '@/components/layout/MarketingFooter'
 
@@ -26,7 +26,6 @@ const featureCards = [
   { icon: CalendarDays, title: 'Google Calendar', detail: 'View upcoming events and create events you request or approve.' },
   { icon: GitCommitHorizontal, title: 'Commit Scheduler', detail: 'Plan repository commits and review scheduled jobs.' },
   { icon: ShieldCheck, title: 'Task review and audit logs', detail: 'Review automation-created tasks in one place and inspect workflow results in audit logs.' },
-  { icon: BriefcaseBusiness, title: 'Job Hunter', detail: 'Discover job listings, filter the results, and save roles you want to revisit.' },
   { icon: GitPullRequest, title: 'Pull request overview', detail: 'Keep repository pull requests and their review activity visible in your workspace.' },
   { icon: Bell, title: 'Notifications', detail: 'See relevant updates in one place and control which in-app notifications you receive.' },
 ]

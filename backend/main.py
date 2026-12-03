@@ -28,7 +28,6 @@ from open_source.routes import router as open_source_router
 from account.routes import router as account_router
 from auth.routes import router as auth_router
 from notifications.routes import router as notifications_router
-from job_hunter.routes import router as job_hunter_router
 from organization_settings.routes import router as organization_settings_router
 from discord_oauth import router as discord_oauth_router
 
@@ -68,7 +67,6 @@ app.include_router(account_router)
 app.include_router(auth_router)
 app.include_router(notifications_router)
 app.include_router(analytics_router)
-app.include_router(job_hunter_router)
 app.include_router(github_oauth_router)
 app.include_router(calendar_router)
 app.include_router(lunch_block_router)

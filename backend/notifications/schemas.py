@@ -7,17 +7,17 @@ Priority = Literal["low", "normal", "high", "urgent"]
 
 class NotificationCreate(BaseModel):
     organization_id: str
-    module: str                       # e.g. "job_hunter", "commit_scheduler"
-    category: Optional[str] = None    # e.g. "new_job_match", "interview_invite", "offer"
+    module: str                       # e.g. "commit_scheduler", "workflows"
+    category: Optional[str] = None    # e.g. "commit_success", "workflow_failed"
     priority: Priority = "normal"
     title: str
     body: str
-    resource_type: Optional[str] = None   # e.g. "job_hunter_job", "job_hunter_application"
+    resource_type: Optional[str] = None   # e.g. "commit_job", "workflow"
     resource_id: Optional[str] = None
     action_url: Optional[str] = None      # deep link the future bell/drawer UI opens
     action_label: Optional[str] = None    # e.g. "View Job"
     metadata: dict = {}
-    dedup_key: Optional[str] = None       # e.g. "job_hunter:job_match:{job_id}" — enforces
+    dedup_key: Optional[str] = None       # e.g. "commit_scheduler:commit_success:{run_id}" — enforces
                                            # "never show duplicate notifications for the
                                            # same event" generically, at the DB level
 

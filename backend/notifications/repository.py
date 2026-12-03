@@ -5,7 +5,7 @@ service.py should never call supabase_admin directly — only through this file.
 from typing import Optional
 from config import supabase_admin
 
-VISIBLE_NOTIFICATION_CATEGORIES = "category.is.null,category.not.in.(new_job_match,job_updated)"
+VISIBLE_NOTIFICATION_MODULES = "module.is.null,module.neq.job_hunter"
 
 
 def insert_notification(row: dict) -> Optional[dict]:
@@ -36,9 +36,7 @@ def list_notifications(
 ) -> tuple[list[dict], int]:
     query = supabase_admin.table("notifications").select("*", count="exact") \
         .eq("organization_id", organization_id)
-    # Individual discovery alerts from older sweeps overwhelmed the inbox.
-    # Job Hunter now sends one summary per sweep; retain legacy rows for audit.
-    query = query.or_(VISIBLE_NOTIFICATION_CATEGORIES)
+    query = query.or_(VISIBLE_NOTIFICATION_MODULES)
 
     if module:
         query = query.eq("module", module)
@@ -57,7 +55,7 @@ def count_unread(organization_id: str) -> int:
         .select("id", count="exact") \
         .eq("organization_id", organization_id) \
         .eq("read", False) \
-        .or_(VISIBLE_NOTIFICATION_CATEGORIES) \
+        .or_(VISIBLE_NOTIFICATION_MODULES) \
         .execute()
     return result.count or 0
 

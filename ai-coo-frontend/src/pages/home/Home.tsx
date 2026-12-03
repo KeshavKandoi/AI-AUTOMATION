@@ -8,7 +8,6 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
 import {
   ArrowRight,
-  BriefcaseBusiness,
   CalendarDays,
   ChevronDown,
   GitBranch,
@@ -58,7 +57,6 @@ const ORBIT_ITEMS = [
   { src: '/workforge-icon.svg', alt: 'Gmail' },
   { src: '/workforge-icon.svg', alt: 'Google Calendar' },
   { src: '/workforge-icon.svg', alt: 'Commit Scheduler' },
-  { src: '/workforge-icon.svg', alt: 'Job Hunter' },
   { src: '/workforge-icon.svg', alt: 'Discord' },
 ]
 
@@ -113,7 +111,6 @@ export default function Home() {
                     { name: 'Gmail', icon: Mail },
                     { name: 'Calendar', icon: CalendarDays },
                     { name: 'Commit Scheduler', icon: GitCommitHorizontal },
-                    { name: 'Job Hunter', icon: BriefcaseBusiness },
                     { name: 'Discord', icon: MessageCircle },
                   ]
                   const feature = orbitalFeatures[index]

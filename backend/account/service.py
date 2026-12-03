@@ -9,7 +9,6 @@ from supabase_auth.errors import AuthApiError, AuthInvalidCredentialsError
 from postgrest.exceptions import APIError
 from config import supabase_admin, logger, get_auth_client
 from auth import repository as auth_repository
-from job_hunter import repository as job_hunter_repository
 
 
 def _delete_by_org(table: str, organization_id: str):
@@ -26,21 +25,23 @@ def _delete_optional_legacy_by_org(table: str, organization_id: str):
 
 
 def _delete_job_hunter_attachments(organization_id: str):
-    """Attachments involve real files in Supabase Storage, not just DB rows
-    — must remove the storage objects too, or they leak forever. Reuses the
-    exact same job_hunter.repository.delete_attachment_file() the app
-    already uses for normal attachment deletion."""
+    """Remove stored files and attachment records from the retired feature."""
     applications = supabase_admin.table("job_hunter_applications") \
-        .select("id").eq("organization_id", organization_id).execute()
-    for app_row in applications.data:
-        attachments = job_hunter_repository.list_attachments(app_row["id"])
-        for att in attachments:
-            storage_path = att.get("storage_path")
+        .select("id").eq("organization_id", organization_id).execute().data
+    application_ids = [row["id"] for row in applications]
+    if not application_ids:
+        return
+
+    for application_id in application_ids:
+        attachments = supabase_admin.table("job_hunter_attachments") \
+            .select("storage_path").eq("application_id", application_id) \
+            .order("created_at", desc=True).execute().data
+        for attachment in attachments:
+            storage_path = attachment.get("storage_path")
             if storage_path:
-                job_hunter_repository.delete_attachment_file(storage_path)
+                supabase_admin.storage.from_("job-hunter-attachments").remove([storage_path])
     supabase_admin.table("job_hunter_attachments") \
-        .delete().in_("application_id", [a["id"] for a in applications.data]).execute() \
-        if applications.data else None
+        .delete().in_("application_id", application_ids).execute()
 
 
 def _delete_integrations_and_tokens(organization_id: str):

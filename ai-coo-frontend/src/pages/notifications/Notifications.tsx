@@ -27,7 +27,7 @@ function selectClass() {
 }
 
 const PAGE_SIZE = 25
-const KNOWN_MODULES = ['tasks', 'workflows', 'commit_scheduler', 'github', 'gmail', 'integrations', 'memory', 'job_hunter']
+const KNOWN_MODULES = ['tasks', 'workflows', 'commit_scheduler', 'github', 'gmail', 'integrations', 'memory']
 
 export default function Notifications() {
   const reducedMotion = useReducedMotion()

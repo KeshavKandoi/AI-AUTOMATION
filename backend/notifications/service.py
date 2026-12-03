@@ -1,7 +1,6 @@
 """
-Centralized notifications service. Any module in WorkForge (Job Hunter, Commit
-Scheduler, Workflow Automation, GitHub, Gmail, Analytics,
-etc.) should call notify() below to raise a user-facing notification,
+Centralized notifications service. Any module in WorkForge (Commit Scheduler, Workflow Automation,
+GitHub, Gmail, Analytics, etc.) should call notify() below to raise a user-facing notification,
 instead of writing to the notifications table directly.
 
 notify() is deliberately forgiving: a notification failure must never break
@@ -10,7 +9,7 @@ via the app logger instead of propagating — same contract as
 audit_logs.service.log_event().
 
 Deduplication: pass a deterministic dedup_key (e.g.
-f"job_hunter:job_match:{job_id}") and repeated calls for the same event are
+f"commit_scheduler:commit_success:{run_id}") and repeated calls for the same event are
 safely no-ops — the DB unique index on (organization_id, dedup_key) is the
 source of truth, repository.insert_notification() just checks it first.
 """
@@ -42,23 +41,22 @@ def notify(
 
     Args:
         organization_id: org this notification belongs to (required).
-        module: which part of WorkForge this came from, e.g. "job_hunter",
-            "commit_scheduler", "github", "gmail".
+        module: which part of WorkForge this came from, e.g. "commit_scheduler",
+            "workflows", "github", "gmail".
             Free text — new modules don't need a backend change to start
             publishing notifications.
         title / body: short human-readable text for the notification.
         category: free-text sub-type within the module, e.g.
-            "new_job_match", "interview_invite", "offer", "follow_up_reminder".
+            "commit_success", "workflow_failed".
         priority: "low" | "normal" | "high" | "urgent".
         resource_type / resource_id: the entity this notification is about,
-            e.g. resource_type="job_hunter_application", resource_id=<id>.
+            e.g. resource_type="commit_job", resource_id=<id>.
         action_url: deep link the future bell/drawer UI opens on click.
-        action_label: button label for action_url, e.g. "View Job".
+        action_label: button label for action_url, e.g. "View Workflow".
         metadata: any extra structured detail (JSON-serializable dict).
         dedup_key: deterministic key that prevents duplicate notifications
             for the same underlying event, e.g.
-            f"job_hunter:job_match:{job_id}" or
-            f"job_hunter:reminder:{reminder_id}".
+            f"commit_scheduler:commit_success:{run_id}".
     """
     try:
         payload = NotificationCreate(

@@ -73,10 +73,10 @@ def test_refresh_cookie_is_http_compatible_locally_and_secure_in_production(monk
     assert refresh_cookie_kwargs()["samesite"] == "none"
 
 
-def test_public_security_page_and_import_email_removal():
+def test_public_security_page_and_job_hunter_removal():
     client = (ROOT / "ai-coo-frontend/src/api/client.ts").read_text()
     assert "'/security'" in client
     source_files = list((ROOT / "ai-coo-frontend/src").rglob("*.ts")) + list((ROOT / "ai-coo-frontend/src").rglob("*.tsx"))
     source = "\n".join(p.read_text() for p in source_files)
     assert "importEmail" not in source
-    assert "/job-hunter/import-email" not in source
+    assert "/job-hunter" not in source

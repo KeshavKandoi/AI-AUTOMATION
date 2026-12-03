@@ -14,12 +14,18 @@ def test_gmail_scope_is_send_and_email_only(monkeypatch):
     assert scopes == ["https://www.googleapis.com/auth/gmail.send", "https://www.googleapis.com/auth/userinfo.email"]
 
 
-def test_calendar_routes_are_registered_and_import_email_route_is_absent():
+def test_calendar_routes_are_registered():
     client = TestClient(app)
     for path in ("/calendar/login", "/calendar/callback", "/calendar/events", "/calendar/create-event"):
         assert client.get(path).status_code != 404
     assert client.post("/calendar/create-event").status_code != 404
-    assert client.post("/job-hunter/import-email").status_code in (404, 405)
+
+
+def test_job_hunter_routes_are_absent():
+    client = TestClient(app)
+    assert client.get("/job-hunter/jobs").status_code == 404
+    assert client.post("/job-hunter/search/run-now").status_code == 404
+    assert client.post("/job-hunter/import-email").status_code == 404
 
 
 def test_gmail_does_not_read_inbox():

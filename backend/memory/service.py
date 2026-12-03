@@ -1,6 +1,6 @@
 """
 Business logic for the memory module. Any current or future module (WorkForge
-Job Hunter, Workflow Automation, GitHub analysis, Pull Requests, etc.)
+Workflow Automation, GitHub analysis, Pull Requests, etc.)
 should read/write memory through these functions rather than the repository
 directly, so audit logging and validation stay consistent everywhere.
 """

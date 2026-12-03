@@ -17,7 +17,6 @@ import ForgotPassword from '@/pages/auth/ForgotPassword'
 import ResetPassword from '@/pages/auth/ResetPassword'
 import Dashboard from '@/pages/dashboard/Dashboard'
 import Tasks from '@/pages/tasks/Tasks'
-import JobHunter from '@/pages/jobHunter/JobHunter'
 import Integrations from '@/pages/integrations/Integrations'
 import CommitScheduler from '@/pages/commitScheduler/CommitScheduler'
 import PullRequests from '@/pages/pullRequests/PullRequests'
@@ -83,7 +82,6 @@ function App() {
               <Route path="/pull-requests" element={<PullRequests />} />
               <Route path="/open-source" element={<OpenSource />} />
               <Route path="/approvals" element={<Navigate to="/tasks" replace />} />
-              <Route path="/job-hunter" element={<JobHunter />} />
               <Route path="/audit-logs" element={<AuditLogs />} />
               <Route path="/integrations" element={<Integrations />} />
               <Route path="/memory" element={<Memory />} />
