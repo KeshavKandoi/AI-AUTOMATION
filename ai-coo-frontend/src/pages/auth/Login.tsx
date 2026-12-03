@@ -1,3 +1,4 @@
+import { BackendStartingError } from '@/api/backendReadiness'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
@@ -57,7 +58,7 @@ export default function Login() {
       setServerError(
         axios.isAxiosError(err) && (err.code === 'ECONNABORTED' || err.code === 'ERR_NETWORK')
           ? 'The sign-in service is taking too long to respond. Please try again.'
-          : err?.response?.data?.detail ?? (err instanceof Error && err.message.startsWith('The sign-in service is still starting')
+          : err?.response?.data?.detail ?? (err instanceof BackendStartingError
             ? err.message
             : 'Could not sign in. Check your details and try again.')
       )

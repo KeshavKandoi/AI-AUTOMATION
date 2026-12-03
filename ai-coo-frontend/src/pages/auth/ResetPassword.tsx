@@ -1,3 +1,4 @@
+import { BackendStartingError } from '@/api/backendReadiness'
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -50,7 +51,7 @@ export default function ResetPassword() {
       setCooldown(30)
       navigate('/reset-password', { state: { email }, replace: true })
     } catch (err: any) {
-      setCodeRequestError(err?.response?.data?.detail ?? (err instanceof Error && err.message.startsWith('The sign-in service is still starting')
+      setCodeRequestError(err?.response?.data?.detail ?? (err instanceof BackendStartingError
         ? err.message
         : 'Could not send the reset code. Please try again.'))
     } finally {

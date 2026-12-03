@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { waitForBackend } from './backendReadiness'
 import { useAuthStore } from '@/store/authStore'
 
 
@@ -25,19 +26,17 @@ let refreshPromise: Promise<string | null> | null = null
 
 async function refreshAccessToken(): Promise<string | null> {
   if (!refreshPromise) {
-    refreshPromise = axios
-      .post(
+    refreshPromise = waitForBackend().then(() => axios.post(
         import.meta.env.PROD ? '/auth/refresh' : `${apiBaseUrl}/auth/refresh`,
         {},
         { withCredentials: true, timeout: 30_000 }
-      )
+      ))
       .then((res) => {
         const { access_token, user } = res.data
         useAuthStore.getState().setAuth(user, access_token)
         return access_token as string
       })
       .catch((error) => {
-
         if (axios.isAxiosError(error) && error.response?.status === 401) {
           useAuthStore.getState().logout()
         }
@@ -57,6 +56,7 @@ export function restoreSession(): Promise<string | null> {
 }
 
 apiClient.interceptors.request.use(async (config) => {
+  await waitForBackend()
   if (config.url === '/auth/refresh') return config
   const state = useAuthStore.getState()
   const protectedPage = !isPublicPath(window.location.pathname)
