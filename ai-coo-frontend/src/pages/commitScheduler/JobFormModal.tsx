@@ -153,7 +153,7 @@ export default function JobFormModal({ open, orgId, job, onClose, onSuccess, ini
         repo_full_name: repoFullName,
         branch,
         folder_path: folderPath || undefined,
-        file_name: fileName || undefined,
+        file_name: fileName.trim() || undefined,
         file_content: fileContent || undefined,
         commit_message: commitMessage,
         mode,
@@ -179,11 +179,16 @@ export default function JobFormModal({ open, orgId, job, onClose, onSuccess, ini
       commitSchedulerService.updateJob(job!.id, orgId, {
         branch,
         folder_path: folderPath || undefined,
-        file_name: fileName || undefined,
+        file_name: fileName.trim() || undefined,
         file_content: fileContent || undefined,
         commit_message: commitMessage,
         ...(mode === 'scheduled'
-          ? { execution_at: executionAt ? new Date(executionAt).toISOString() : undefined }
+          ? {
+              execution_at:
+                executionAt && (!job?.execution_at || executionAt !== toLocalDateTimeValue(new Date(job.execution_at)))
+                  ? new Date(executionAt).toISOString()
+                  : undefined,
+            }
           : {
               start_date: startDate,
               end_date: endDate,
@@ -203,7 +208,7 @@ export default function JobFormModal({ open, orgId, job, onClose, onSuccess, ini
     (isEdit || (repoFullName.trim() && branch.trim())) &&
     commitMessage.trim() &&
     (mode === 'scheduled'
-      ? !!executionAt
+      ? !!executionAt && (isEdit || !!fileName.trim())
       : !!(startDate && endDate) && (frequency !== 'custom' || parsedCustomDates.length > 0))
 
   return (
@@ -271,7 +276,7 @@ export default function JobFormModal({ open, orgId, job, onClose, onSuccess, ini
         </div>
         <div className="grid grid-cols-2 gap-3">
           <Input label="Folder path" placeholder="e.g. logs" value={folderPath} onChange={(e) => setFolderPath(e.target.value)} />
-          <Input label="File name" placeholder="e.g. update.md" value={fileName} onChange={(e) => setFileName(e.target.value)} />
+          <Input label="File name" required={mode === 'scheduled' && !isEdit} placeholder="e.g. update.md" value={fileName} onChange={(e) => setFileName(e.target.value)} />
         </div>
 
         <div className="flex flex-col gap-1.5">
