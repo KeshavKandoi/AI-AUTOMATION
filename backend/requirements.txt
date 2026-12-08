@@ -75,4 +75,4 @@ supabase==2.31.0
 supabase-auth==2.31.0
 supabase-functions==2.31.0
 
-traceforge-observability[fastapi,httpx,requests]==0.1.3
+traceforge-observability[fastapi,httpx,requests]==0.1.4
